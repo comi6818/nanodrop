@@ -1,0 +1,9 @@
+zig-out/
+.zig-cache/
+zig-pkg/
+__pycache__/
+packaging/aur/*/src/
+packaging/aur/*/pkg/
+packaging/aur/*/nanodrop/
+*.pkg.tar.*
+*.src.tar.*

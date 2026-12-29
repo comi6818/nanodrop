@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Nanodrop
+GenericName=File Sharing
+GenericName[zh_CN]=文件分享
+Comment=Send and receive files with nearby devices
+Comment[zh_CN]=与附近设备收发文件
+Exec=nanodrop
+Icon=folder-publicshare
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=AirDrop;AWDL;LocalSend;Bluetooth;Share;
+Keywords[zh_CN]=AirDrop;AWDL;LocalSend;蓝牙;分享;隔空投送;

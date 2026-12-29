@@ -1,0 +1,38 @@
+pkgbase = nanodrop-git
+	pkgdesc = Desktop file sharing with AirDrop support for Asahi Linux, LocalSend and Bluetooth
+	pkgver = 0.0.1.r1.g108ce6e
+	pkgrel = 1
+	url = https://github.com/comi6818/nanodrop
+	arch = aarch64
+	arch = x86_64
+	license = AGPL-3.0-only
+	license = MIT
+	makedepends = git
+	makedepends = zig=0.17.1
+	makedepends = rust
+	depends = glibc
+	depends = libgcc
+	depends = gtk4
+	depends = python>=3.10
+	depends = python-cryptography>=42
+	depends = openssl>=3
+	depends = libssl.so
+	depends = libcrypto.so
+	optdepends = bluez: Bluetooth discovery and File Glider transfers
+	optdepends = python-dbus: BlueZ communication
+	optdepends = python-gobject: Bluetooth and NetworkManager integration
+	optdepends = iw: Wi-Fi channel detection for Asahi AirDrop
+	optdepends = polkit: authorization for the system AWDL helper
+	optdepends = networkmanager: Wi-Fi monitoring and offline AirDrop mode
+	optdepends = ufw: optional AirDrop firewall rule
+	optdepends = libnotify: accept or decline background requests from desktop notifications
+	optdepends = systemd: background sharing at sign-in
+	optdepends = podman: local device authentication for Apple ID sign-in
+	optdepends = libsecret: Apple ID session storage via secret-tool
+	optdepends = xdg-utils: open received files in the desktop file manager
+	provides = nanodrop=0.0.1.r1.g108ce6e
+	conflicts = nanodrop
+	source = nanodrop::git+https://github.com/comi6818/nanodrop.git
+	sha256sums = SKIP
+
+pkgname = nanodrop-git

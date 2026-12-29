@@ -1,0 +1,58 @@
+# Maintainer: comi6818
+pkgname=nanodrop-git
+pkgver=0.0.1.r1.g108ce6e
+pkgrel=1
+pkgdesc='Desktop file sharing with AirDrop support for Asahi Linux, LocalSend and Bluetooth'
+arch=('aarch64' 'x86_64')
+url='https://github.com/comi6818/nanodrop'
+license=('AGPL-3.0-only' 'MIT')
+depends=('glibc' 'libgcc' 'gtk4' 'python>=3.10' 'python-cryptography>=42' 'openssl>=3' 'libssl.so' 'libcrypto.so')
+optdepends=(
+    'bluez: Bluetooth discovery and File Glider transfers'
+    'python-dbus: BlueZ communication'
+    'python-gobject: Bluetooth and NetworkManager integration'
+    'iw: Wi-Fi channel detection for Asahi AirDrop'
+    'polkit: authorization for the system AWDL helper'
+    'networkmanager: Wi-Fi monitoring and offline AirDrop mode'
+    'ufw: optional AirDrop firewall rule'
+    'libnotify: accept or decline background requests from desktop notifications'
+    'systemd: background sharing at sign-in'
+    'podman: local device authentication for Apple ID sign-in'
+    'libsecret: Apple ID session storage via secret-tool'
+    'xdg-utils: open received files in the desktop file manager'
+)
+makedepends=('git' 'zig=0.17.1' 'rust')
+provides=("nanodrop=$pkgver")
+conflicts=('nanodrop')
+source=("nanodrop::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd nanodrop
+    local version
+    version=$(sed -n 's/^ *\.version = "\([0-9.]*\)",/\1/p' build.zig.zon)
+    printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+    cd nanodrop
+    zig build --fetch=all
+    python3 apple/build.py --fetch
+}
+
+build() {
+    cd nanodrop
+    CARGO_NET_OFFLINE=true zig build -Dcpu=baseline -Doptimize=ReleaseSafe --prefix "$srcdir/build"
+}
+
+check() {
+    cd nanodrop
+    zig build test
+    "$srcdir/build/bin/nanodrop" --nanoui-snapshot="$srcdir/snapshot.png"
+    test -s "$srcdir/snapshot.png"
+}
+
+package() {
+    cd nanodrop
+    bash packaging/arch/install.sh "$srcdir/build/bin" "$pkgdir" "$pkgname"
+}

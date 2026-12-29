@@ -1,0 +1,8 @@
+{
+  "folio": 1,
+  "requires": ["python3"],
+  "actions": [
+    { "id": "send", "label": "Nanodrop…", "menu": "share", "files": true,
+      "command": ["python3", "-IB", "../../drop/share.py"], "busy": "Opening Nanodrop…" }
+  ]
+}
